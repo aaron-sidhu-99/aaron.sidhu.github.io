@@ -1,4 +1,4 @@
-/* Aaron Sidhu - personal front page (v6: justified highlight rows) */
+/* Aaron Sidhu - personal front page (v7: CSS column collage, no script) */
 
 :root {
   --paper: #f3f2e8;
@@ -123,11 +123,19 @@ h1 { font-size: 76px; margin-bottom: 32px; }
 .portrait-frame {
   justify-self: end;
   width: 100%;
-  max-width: 320px;
+  max-width: 240px;
   margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background: none;
 }
 .portrait-frame img {
   width: 100%;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center top;
@@ -139,24 +147,35 @@ h1 { font-size: 76px; margin-bottom: 32px; }
   color: var(--muted);
 }
 
-/* Project highlights: justified rows, edge to edge, small gaps.
-   site.js sets each image's width and height so rows fill the width. */
+/* Project highlights: a collage built with CSS columns.
+   Images keep their own proportions, sit edge to edge with no boxes or
+   overlaps, and the columns stay balanced so the bottom edge stays level. */
 .highlights { padding: 64px 0 96px; }
 .section-heading { margin-bottom: 40px; }
 .section-heading .eyebrow { margin-bottom: 14px; }
 
-.highlight-grid { display: block; }
-.highlight-row {
-  display: flex;
-  gap: 16px;
-  margin-bottom: 16px;
+.highlight-grid {
+  column-count: 3;
+  column-gap: 16px;
 }
-.highlight { margin: 0; flex: none; }
+.highlight {
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+}
 .highlight img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  border: 0;
+  box-shadow: none;
 }
+/* Small variation so the collage feels loose: every third image sits a little
+   narrower and aligns to the right of its column. Delete this rule for a strict grid. */
+.highlight:nth-child(3n) img { width: 82%; margin-left: auto; }
 
 /* Footer banner */
 .site-footer {
@@ -177,9 +196,17 @@ h1 { font-size: 76px; margin-bottom: 32px; }
 .site-footer a:hover { color: var(--accent); border-color: var(--accent); }
 
 /* Smaller screens */
+@media (max-width: 960px) {
+  .highlight-grid { column-count: 2; }
+}
+@media (max-width: 560px) {
+  .highlight-grid { column-count: 1; }
+  .highlight:nth-child(3n) img { width: 100%; }
+}
+
 @media (max-width: 720px) {
   .hero { grid-template-columns: 1fr; padding: 48px 0 56px; }
-  .portrait-frame { justify-self: start; max-width: 260px; margin-bottom: 24px; }
+  .portrait-frame { justify-self: start; max-width: 200px; margin-bottom: 24px; }
   .btn { min-width: 0; flex: 1 1 200px; }
   h1 { font-size: 52px; }
   h2 { font-size: 40px; }
