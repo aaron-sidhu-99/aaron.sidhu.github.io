@@ -9,6 +9,37 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+  /* Headshot override: smaller, no frame, no red outline */
+  .portrait-frame {
+    position: static !important;
+    width: 100% !important;
+    max-width: 220px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  .portrait-frame::before,
+  .portrait-frame::after {
+    content: none !important;
+    display: none !important;
+  }
+  .portrait-frame img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+  }
+  .portrait-frame figcaption {
+    margin-top: 12px;
+    font-size: 12px;
+  }
+</style>
 </head>
 <body>
   <header class="site-header">
