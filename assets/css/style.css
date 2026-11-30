@@ -59,7 +59,7 @@ main { padding: 0 6vw; }
 /* Hero: name and copy on the left, headshot on the right */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 64px;
   align-items: center;
   padding: 72px 0;
@@ -93,7 +93,7 @@ h2 { font-size: 56px; }
 }
 .passions { color: var(--muted); }
 
-.portrait { margin: 0; width: 100%; }
+.portrait { margin: 0; width: min(100%, 360px); justify-self: center; }
 .portrait img {
   width: 100%;
   aspect-ratio: 4 / 5;
@@ -172,7 +172,7 @@ h2 { font-size: 56px; }
 /* Tablet */
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; gap: 40px; padding: 56px 0; }
-  .portrait { width: 220px; order: -1; }
+  .portrait { width: 220px; order: -1; justify-self: center; }
   h1 { font-size: 68px; }
   .highlight-grid { column-count: 2; }
 }
