@@ -1,4 +1,4 @@
-/* Aaron Sidhu - personal front page (v7: CSS column collage, no script) */
+/* Aaron Sidhu - personal front page (v8: smaller headshot, no frame, CSS column collage) */
 
 :root {
   --paper: #f3f2e8;
@@ -119,28 +119,39 @@ h1 { font-size: 76px; margin-bottom: 32px; }
 .btn-secondary { background: transparent; color: var(--ink); }
 .btn-secondary:hover { background: var(--ink); color: var(--paper); }
 
-/* Headshot: smaller, no surrounding box */
-.portrait-frame {
+/* Headshot: small, no frame, no offset outline.
+   The ::before / ::after rules remove the old accent outline completely. */
+.hero .portrait-frame {
+  position: relative;
   justify-self: end;
   width: 100%;
-  max-width: 240px;
+  max-width: 220px;
   margin: 0;
   padding: 0;
   border: 0;
   outline: 0;
   box-shadow: none;
   background: none;
+  isolation: auto;
 }
-.portrait-frame img {
+.hero .portrait-frame::before,
+.hero .portrait-frame::after {
+  content: none;
+  display: none;
+}
+.hero .portrait-frame img {
+  display: block;
   width: 100%;
-  border: 0;
-  outline: 0;
-  box-shadow: none;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center top;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  border-radius: 0;
 }
-.portrait-frame figcaption {
+.hero .portrait-frame figcaption {
   margin-top: 12px;
   font-size: 12px;
   letter-spacing: 0.02em;
@@ -206,7 +217,7 @@ h1 { font-size: 76px; margin-bottom: 32px; }
 
 @media (max-width: 720px) {
   .hero { grid-template-columns: 1fr; padding: 48px 0 56px; }
-  .portrait-frame { justify-self: start; max-width: 200px; margin-bottom: 24px; }
+  .hero .portrait-frame { justify-self: start; max-width: 180px; margin-bottom: 24px; }
   .btn { min-width: 0; flex: 1 1 200px; }
   h1 { font-size: 52px; }
   h2 { font-size: 40px; }
