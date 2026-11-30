@@ -160,19 +160,23 @@ h2 { font-size: 56px; }
   padding: 56px 0 64px;
   border-top: 1px solid var(--rule);
 }
+/* Companies worked for: logos in one row */
+.companies {
+  padding: 56px 0 64px;
+  border-top: 1px solid var(--rule);
+}
 .companies .eyebrow { margin-bottom: 24px; }
+.logo-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px 48px;
+}
 .logo-row img {
-  display: block;
   height: 80px;
   width: auto;
   max-width: 300px;
-  object-fit: contain;
-}
-.logo-row img {
-  display: block;
-  height: 40px;
-  width: auto;
-  max-width: 150px;
   object-fit: contain;
 }
 
