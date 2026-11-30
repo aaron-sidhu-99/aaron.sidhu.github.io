@@ -1,4 +1,4 @@
-/* Aaron Sidhu - personal front page */
+/* Aaron Sidhu - personal front page (v6: justified highlight rows) */
 
 :root {
   --paper: #f3f2e8;
@@ -139,23 +139,23 @@ h1 { font-size: 76px; margin-bottom: 32px; }
   color: var(--muted);
 }
 
-/* Project highlights: images only, packed into columns with small gaps */
+/* Project highlights: justified rows, edge to edge, small gaps.
+   site.js sets each image's width and height so rows fill the width. */
 .highlights { padding: 64px 0 96px; }
 .section-heading { margin-bottom: 40px; }
 .section-heading .eyebrow { margin-bottom: 14px; }
 
-.highlight-grid {
-  column-count: 3;
-  column-gap: 16px;
+.highlight-grid { display: block; }
+.highlight-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
 }
-.highlight {
-  margin: 0 0 16px;
-  break-inside: avoid;
-  -webkit-column-break-inside: avoid;
-}
+.highlight { margin: 0; flex: none; }
 .highlight img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* Footer banner */
@@ -177,14 +177,9 @@ h1 { font-size: 76px; margin-bottom: 32px; }
 .site-footer a:hover { color: var(--accent); border-color: var(--accent); }
 
 /* Smaller screens */
-@media (max-width: 960px) {
-  .highlight-grid { column-count: 2; }
-}
-
 @media (max-width: 720px) {
   .hero { grid-template-columns: 1fr; padding: 48px 0 56px; }
   .portrait-frame { justify-self: start; max-width: 260px; margin-bottom: 24px; }
-  .highlight-grid { column-count: 1; }
   .btn { min-width: 0; flex: 1 1 200px; }
   h1 { font-size: 52px; }
   h2 { font-size: 40px; }
